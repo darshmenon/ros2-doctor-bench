@@ -1,0 +1,81 @@
+import json
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from doctorbench import adapters  # noqa: E402
+from doctorbench.scenarios import load, validate  # noqa: E402
+from doctorbench.cli import main  # noqa: E402
+
+SC = os.path.join(ROOT, "scenarios.yaml")
+have_tools = all(os.path.isdir(p) for p in adapters.DEFAULT_PATHS.values())
+
+
+def test_shipped_scenarios_shape():
+    sc = load(SC)
+    for tool in ("nav2_doctor", "armdoc"):
+        mine = [s for s in sc if s["tool"] == tool]
+        assert 3 <= len([s for s in mine if s["kind"] == "fault"]) <= 5
+        assert len([s for s in mine if s["kind"] == "healthy"]) >= 1
+
+
+@pytest.mark.parametrize("bad", [
+    {"id": "a", "kind": "fault", "duration": 10, "expect": "none", "at": 1, "for": 2, "fault": {}},
+    {"id": "a", "kind": "fault", "duration": 10, "expect": "X", "at": 8, "for": 5, "fault": {}},
+    {"id": "a", "kind": "healthy", "duration": 10, "expect": "X"},
+    {"id": "a", "kind": "weird", "duration": 10, "expect": "X"},
+    {"id": "a", "kind": "fault", "duration": 10, "expect": "X"},
+])
+def test_validation_rejects(bad):
+    with pytest.raises(ValueError):
+        validate(dict(bad, tool="armdoc"))
+
+
+def test_duplicate_ids_rejected(tmp_path):
+    p = tmp_path / "s.yaml"
+    p.write_text("armdoc:\n  - {id: a, kind: healthy, duration: 5, expect: none}\n"
+                 "  - {id: a, kind: healthy, duration: 5, expect: none}\n")
+    with pytest.raises(ValueError):
+        load(str(p))
+
+
+def test_unknown_tool_rejected(tmp_path):
+    p = tmp_path / "s.yaml"
+    p.write_text("foo:\n  - {id: a, kind: healthy, duration: 5, expect: none}\n")
+    with pytest.raises(ValueError):
+        load(str(p))
+
+
+@pytest.mark.skipif(not have_tools, reason="tool repos not found")
+def test_healthy_runs_are_quiet_and_fault_runs_report():
+    sc = {s["id"]: s for s in load(SC)}
+    for sid in ("nav2-healthy-driving", "arm-healthy-sine"):
+        tr = adapters.run_scenario(sc[sid])
+        late = [f for rep in tr if rep["t"] >= 2.0 for f in rep["findings"] if f[0] in ("WARN", "ERROR")]
+        assert late == [], (sid, late[:3])
+    tr = adapters.run_scenario(sc["nav2-scan-dead"])
+    assert any(c == "SCAN_STALE" for rep in tr for _, c in rep["findings"])
+    assert tr[-1]["t"] == sc["nav2-scan-dead"]["duration"]
+
+
+@pytest.mark.skipif(not have_tools, reason="tool repos not found")
+def test_negative_control_no_fault_no_detection():
+    """Same stream and expected code, but the fault never happens: must not be a hit."""
+    from doctorbench.score import score_scenario
+    s = dict(next(x for x in load(SC) if x["id"] == "nav2-scan-dead"))
+    s["fault"] = {"streams": []}          # silence nothing
+    r = score_scenario(s, adapters.run_scenario(s))
+    assert not r["hit"]
+
+
+@pytest.mark.skipif(not have_tools, reason="tool repos not found")
+def test_cli_run_is_deterministic(tmp_path):
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    main(["run", "--out", str(a)])
+    main(["run", "--out", str(b)])
+    ja, jb = json.load(open(a)), json.load(open(b))
+    assert ja["results"] == jb["results"] and ja["traces"] == jb["traces"]
+    assert set(ja["summary"]) == {"armdoc", "nav2_doctor", "overall"}

@@ -1,0 +1,17 @@
+# Additional armdoc fault scenarios for the armchaos models not in scenarios.yaml (which is left unchanged).
+# Expected codes come from the armchaos README fault table and armdoc's core.py checks, not from running them:
+#   slow     -> JOINT_STATES_STALE (README: one sample every 5 s; armdoc stale threshold 2.0 s)
+#   stutter  -> JOINT_STATES_STALE (README: 1 s on, 4 s silent)
+#   spike    -> LIMIT_VEL          (velocity 10 rad/s vs limit 3.0 rad/s in the synthetic limits)
+#   squeeze  -> EFFORT_SAT         (effort 100 vs limit 50, armdoc needs it pinned for 2 s)
+# All four have a documented code, so none is left without an expectation. The armchaos README says for slow/stutter
+# that armdoc reports "stale", not "slow"/"stuttering": the scenarios inherit that, they do not test for a rate code.
+armdoc:
+  - {id: arm-slow,     kind: fault, at: 10, for: 8, duration: 30,
+     fault: {name: slow, params: {hz: 0.2}}, expect: JOINT_STATES_STALE}
+  - {id: arm-stutter,  kind: fault, at: 10, for: 8, duration: 30,
+     fault: {name: stutter, params: {up: 1.0, down: 4.0}}, expect: JOINT_STATES_STALE}
+  - {id: arm-spike,    kind: fault, at: 10, for: 8, duration: 30,
+     fault: {name: spike, params: {joint: j1, velocity: 10.0}}, expect: LIMIT_VEL}
+  - {id: arm-squeeze,  kind: fault, at: 10, for: 8, duration: 30,
+     fault: {name: squeeze, params: {joint: j1, effort: 100.0}}, expect: EFFORT_SAT}

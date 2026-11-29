@@ -1,0 +1,28 @@
+# Fixed scenarios. Fault scenarios: one expected finding code, fault active in [at, at+for).
+# Healthy controls: expect none. Report cadence 0.5 s of simulated time.
+nav2_doctor:
+  - {id: nav2-bridge-hang,      kind: fault, at: 20, for: 10, duration: 45,
+     fault: {streams: [clock, tf, odom, scan, local_costmap]}, expect: TF_FREEZE}
+  - {id: nav2-scan-dead,        kind: fault, at: 20, for: 10, duration: 45,
+     fault: {streams: [scan]}, expect: SCAN_STALE}
+  - {id: nav2-odom-dead,        kind: fault, at: 20, for: 10, duration: 45,
+     fault: {streams: [odom]}, expect: ODOM_STALE}
+  - {id: nav2-controller-hang,  kind: fault, at: 20, for: 10, duration: 45,
+     fault: {streams: [cmd_vel_nav]}, expect: NO_CMD_VEL}
+  - {id: nav2-clock-stall,      kind: fault, at: 20, for: 10, duration: 45,
+     fault: {streams: [clock]}, expect: CLOCK_STALLED}
+  - {id: nav2-healthy-driving,  kind: healthy, duration: 45, expect: none}
+  - {id: nav2-healthy-driving-long, kind: healthy, duration: 120, expect: none}
+armdoc:
+  - {id: arm-freeze,  kind: fault, at: 10, for: 8, duration: 30,
+     fault: {name: freeze}, expect: JOINT_STATES_STALE}
+  - {id: arm-nan,     kind: fault, at: 10, for: 8, duration: 30,
+     fault: {name: nan, params: {joint: j1}}, expect: JOINT_NAN}
+  - {id: arm-spoof,   kind: fault, at: 10, for: 8, duration: 30,
+     fault: {name: spoof, params: {joint: j1, offset: 7.0}}, expect: LIMIT_POS}
+  - {id: arm-noise,   kind: fault, at: 10, for: 8, duration: 30,
+     fault: {name: noise, params: {sigma: 0.02, seed: 0}}, expect: NOISY_JOINTS}
+  - {id: arm-lag,     kind: fault, at: 10, for: 10, duration: 35,
+     fault: {name: lag, params: {delay: 3.0}}, expect: STREAM_LAG}
+  - {id: arm-healthy-sine,  kind: healthy, duration: 30, expect: none}
+  - {id: arm-healthy-long,  kind: healthy, duration: 120, expect: none}

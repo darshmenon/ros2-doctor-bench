@@ -1,0 +1,214 @@
+[
+ {
+  "condition": "moving",
+  "drop_p": 0.0,
+  "runs": 20,
+  "fp_runs": 0,
+  "ci": [
+   0.0,
+   0.16113012549493322
+  ],
+  "codes": {},
+  "fp_seeds": []
+ },
+ {
+  "condition": "moving",
+  "drop_p": 0.0025,
+  "runs": 20,
+  "fp_runs": 20,
+  "ci": [
+   0.8388698745050667,
+   1.0
+  ],
+  "codes": {
+   "NOISY_JOINTS": 20
+  },
+  "fp_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ]
+ },
+ {
+  "condition": "moving",
+  "drop_p": 0.005,
+  "runs": 20,
+  "fp_runs": 20,
+  "ci": [
+   0.8388698745050667,
+   1.0
+  ],
+  "codes": {
+   "NOISY_JOINTS": 20
+  },
+  "fp_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ]
+ },
+ {
+  "condition": "moving",
+  "drop_p": 0.01,
+  "runs": 20,
+  "fp_runs": 20,
+  "ci": [
+   0.8388698745050667,
+   1.0
+  ],
+  "codes": {
+   "NOISY_JOINTS": 20
+  },
+  "fp_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ]
+ },
+ {
+  "condition": "moving",
+  "drop_p": 0.02,
+  "runs": 20,
+  "fp_runs": 20,
+  "ci": [
+   0.8388698745050667,
+   1.0
+  ],
+  "codes": {
+   "NOISY_JOINTS": 20
+  },
+  "fp_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ]
+ },
+ {
+  "condition": "stationary",
+  "drop_p": 0.0,
+  "runs": 20,
+  "fp_runs": 0,
+  "ci": [
+   0.0,
+   0.16113012549493322
+  ],
+  "codes": {},
+  "fp_seeds": []
+ },
+ {
+  "condition": "stationary",
+  "drop_p": 0.0025,
+  "runs": 20,
+  "fp_runs": 0,
+  "ci": [
+   0.0,
+   0.16113012549493322
+  ],
+  "codes": {},
+  "fp_seeds": []
+ },
+ {
+  "condition": "stationary",
+  "drop_p": 0.005,
+  "runs": 20,
+  "fp_runs": 0,
+  "ci": [
+   0.0,
+   0.16113012549493322
+  ],
+  "codes": {},
+  "fp_seeds": []
+ },
+ {
+  "condition": "stationary",
+  "drop_p": 0.01,
+  "runs": 20,
+  "fp_runs": 0,
+  "ci": [
+   0.0,
+   0.16113012549493322
+  ],
+  "codes": {},
+  "fp_seeds": []
+ },
+ {
+  "condition": "stationary",
+  "drop_p": 0.02,
+  "runs": 20,
+  "fp_runs": 0,
+  "ci": [
+   0.0,
+   0.16113012549493322
+  ],
+  "codes": {},
+  "fp_seeds": []
+ }
+]

@@ -1,0 +1,5779 @@
+{
+ "bench_version": "0.1.0",
+ "mode": "seeded",
+ "seeds": 20,
+ "scenario_files": [
+  "/home/asimov/ros2-doctor-bench/scenarios.yaml",
+  "/home/asimov/ros2-doctor-bench/scenarios_armchaos_extra.yaml"
+ ],
+ "tools": {
+  "nav2_doctor": {
+   "path": "/home/asimov/nav2_doctor",
+   "commit": "f9904c6",
+   "uncommitted_files": 2
+  },
+  "armdoc": {
+   "path": "/home/asimov/armdoc",
+   "commit": "d0b7bee",
+   "uncommitted_files": 1
+  },
+  "armchaos": {
+   "path": "/home/asimov/armchaos",
+   "commit": "c84304f",
+   "uncommitted_files": 0
+  }
+ },
+ "pooled": {
+  "armdoc": {
+   "fault_runs": 180,
+   "hits": 180,
+   "hit_ci": [
+    0.9791037501849418,
+    1.0
+   ],
+   "healthy_runs": 40,
+   "fp_runs": 40,
+   "fp_ci": [
+    0.9123754607496077,
+    1.0
+   ],
+   "flaky_scenarios": 0,
+   "prefault_alarm_runs": 180
+  },
+  "nav2_doctor": {
+   "fault_runs": 100,
+   "hits": 100,
+   "hit_ci": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "healthy_runs": 40,
+   "fp_runs": 0,
+   "fp_ci": [
+    0.0,
+    0.08762453925039232
+   ],
+   "flaky_scenarios": 0,
+   "prefault_alarm_runs": 0
+  },
+  "overall": {
+   "fault_runs": 280,
+   "hits": 280,
+   "hit_ci": [
+    0.9864656907232768,
+    1.0
+   ],
+   "healthy_runs": 80,
+   "fp_runs": 40,
+   "fp_ci": [
+    0.392972274311075,
+    0.607027725688925
+   ],
+   "flaky_scenarios": 0,
+   "prefault_alarm_runs": 180
+  }
+ },
+ "scenarios": [
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 2.28,
+   "ttd_min": 2.07,
+   "ttd_max": 2.51,
+   "extra_code_runs": {
+    "CLOCK_STALLED": 20,
+    "CMD_NO_MOTION": 14,
+    "COSTMAP_STALE": 20,
+    "ODOM_STALE": 20,
+    "SCAN_STALE": 20
+   },
+   "prefault_alarm_runs": 0,
+   "prefault_codes": [],
+   "flaky": false
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 2.175,
+   "ttd_min": 2.0,
+   "ttd_max": 2.45,
+   "extra_code_runs": {},
+   "prefault_alarm_runs": 0,
+   "prefault_codes": [],
+   "flaky": false
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 2.22,
+   "ttd_min": 2.08,
+   "ttd_max": 2.52,
+   "extra_code_runs": {
+    "CMD_NO_MOTION": 10
+   },
+   "prefault_alarm_runs": 0,
+   "prefault_codes": [],
+   "flaky": false
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 2.25,
+   "ttd_min": 2.1,
+   "ttd_max": 2.49,
+   "extra_code_runs": {},
+   "prefault_alarm_runs": 0,
+   "prefault_codes": [],
+   "flaky": false
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 2.255,
+   "ttd_min": 2.11,
+   "ttd_max": 2.46,
+   "extra_code_runs": {},
+   "prefault_alarm_runs": 0,
+   "prefault_codes": [],
+   "flaky": false
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "n": 20,
+   "fp_runs": 0,
+   "fp_seeds": [],
+   "alarm_code_runs": {},
+   "sim_seconds": 1200.0
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "n": 20,
+   "fp_runs": 0,
+   "fp_seeds": [],
+   "alarm_code_runs": {},
+   "sim_seconds": 2400
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 2.255,
+   "ttd_min": 2.1,
+   "ttd_max": 2.5,
+   "extra_code_runs": {
+    "NOISY_JOINTS": 17
+   },
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 0.21,
+   "ttd_min": 0.02,
+   "ttd_max": 0.5,
+   "extra_code_runs": {
+    "NOISY_JOINTS": 20
+   },
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 0.22999999999999998,
+   "ttd_min": 0.02,
+   "ttd_max": 0.48,
+   "extra_code_runs": {
+    "NOISY_JOINTS": 20
+   },
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 0.23,
+   "ttd_min": 0.07,
+   "ttd_max": 0.51,
+   "extra_code_runs": {},
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 3.325,
+   "ttd_min": 3.06,
+   "ttd_max": 3.55,
+   "extra_code_runs": {
+    "JOINT_STATES_STALE": 20,
+    "NOISY_JOINTS": 20
+   },
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "n": 20,
+   "fp_runs": 20,
+   "fp_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "alarm_code_runs": {
+    "NOISY_JOINTS": 20
+   },
+   "sim_seconds": 1200.0
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "n": 20,
+   "fp_runs": 20,
+   "fp_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "alarm_code_runs": {
+    "NOISY_JOINTS": 20
+   },
+   "sim_seconds": 2400
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 2.205,
+   "ttd_min": 2.06,
+   "ttd_max": 2.51,
+   "extra_code_runs": {
+    "NOISY_JOINTS": 19
+   },
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 3.315,
+   "ttd_min": 3.02,
+   "ttd_max": 3.51,
+   "extra_code_runs": {
+    "NOISY_JOINTS": 20
+   },
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 0.195,
+   "ttd_min": 0.02,
+   "ttd_max": 0.47,
+   "extra_code_runs": {
+    "NOISY_JOINTS": 20
+   },
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "n": 20,
+   "hits": 20,
+   "missed_seeds": [],
+   "ttd_median": 2.285,
+   "ttd_min": 2.02,
+   "ttd_max": 2.49,
+   "extra_code_runs": {
+    "NOISY_JOINTS": 20
+   },
+   "prefault_alarm_runs": 20,
+   "prefault_codes": [
+    "NOISY_JOINTS"
+   ],
+   "flaky": false
+  }
+ ],
+ "runs": [
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.24,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 0,
+   "duration": 50.0,
+   "at": 24.26
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.24,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 1,
+   "duration": 50.0,
+   "at": 21.76
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.41,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 2,
+   "duration": 50.0,
+   "at": 23.59
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.21,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 3,
+   "duration": 50.0,
+   "at": 22.29
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.4,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 4,
+   "duration": 50.0,
+   "at": 22.6
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.26,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 5,
+   "duration": 50.0,
+   "at": 24.74
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.1,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 6,
+   "duration": 50.0,
+   "at": 21.9
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.41,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 7,
+   "duration": 50.0,
+   "at": 21.09
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.07,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 8,
+   "duration": 50.0,
+   "at": 20.43
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.34,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 9,
+   "duration": 50.0,
+   "at": 20.66
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.51,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 10,
+   "duration": 50.0,
+   "at": 20.99
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.33,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 11,
+   "duration": 50.0,
+   "at": 24.17
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.51,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 12,
+   "duration": 50.0,
+   "at": 20.49
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.45,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 13,
+   "duration": 50.0,
+   "at": 20.05
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.17,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 14,
+   "duration": 50.0,
+   "at": 20.33
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.21,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 15,
+   "duration": 50.0,
+   "at": 24.29
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.22,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 16,
+   "duration": 50.0,
+   "at": 21.28
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.3,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 17,
+   "duration": 50.0,
+   "at": 20.7
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.48,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "CMD_NO_MOTION",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 18,
+   "duration": 50.0,
+   "at": 24.02
+  },
+  {
+   "id": "nav2-bridge-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "TF_FREEZE",
+   "hit": true,
+   "ttd": 2.15,
+   "extra_codes": [
+    "CLOCK_STALLED",
+    "COSTMAP_STALE",
+    "ODOM_STALE",
+    "SCAN_STALE"
+   ],
+   "prefault_alarms": [],
+   "seed": 19,
+   "duration": 50.0,
+   "at": 20.85
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.14,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 0,
+   "duration": 50.0,
+   "at": 23.36
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.39,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 1,
+   "duration": 50.0,
+   "at": 23.11
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.45,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 2,
+   "duration": 50.0,
+   "at": 22.55
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.0,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 3,
+   "duration": 50.0,
+   "at": 24.0
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.26,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 4,
+   "duration": 50.0,
+   "at": 20.74
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.0,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 5,
+   "duration": 50.0,
+   "at": 22.5
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.21,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 6,
+   "duration": 50.0,
+   "at": 23.29
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.19,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 7,
+   "duration": 50.0,
+   "at": 24.81
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.0,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 8,
+   "duration": 50.0,
+   "at": 24.0
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.3,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 9,
+   "duration": 50.0,
+   "at": 22.7
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.08,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 10,
+   "duration": 50.0,
+   "at": 21.42
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.16,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 11,
+   "duration": 50.0,
+   "at": 20.34
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.36,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 12,
+   "duration": 50.0,
+   "at": 23.64
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.03,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 13,
+   "duration": 50.0,
+   "at": 22.47
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.4,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 14,
+   "duration": 50.0,
+   "at": 23.1
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.14,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 15,
+   "duration": 50.0,
+   "at": 20.36
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.15,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 16,
+   "duration": 50.0,
+   "at": 23.35
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.24,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 17,
+   "duration": 50.0,
+   "at": 24.76
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.31,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 18,
+   "duration": 50.0,
+   "at": 23.69
+  },
+  {
+   "id": "nav2-scan-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.16,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 19,
+   "duration": 50.0,
+   "at": 22.34
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.2,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 0,
+   "duration": 50.0,
+   "at": 20.8
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.13,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 1,
+   "duration": 50.0,
+   "at": 23.87
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.32,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 2,
+   "duration": 50.0,
+   "at": 21.68
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.41,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 3,
+   "duration": 50.0,
+   "at": 22.09
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.52,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 4,
+   "duration": 50.0,
+   "at": 23.98
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.13,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 5,
+   "duration": 50.0,
+   "at": 23.37
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.43,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 6,
+   "duration": 50.0,
+   "at": 23.07
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.08,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 7,
+   "duration": 50.0,
+   "at": 23.92
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.33,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 8,
+   "duration": 50.0,
+   "at": 20.67
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.08,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 9,
+   "duration": 50.0,
+   "at": 22.92
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.1,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 10,
+   "duration": 50.0,
+   "at": 20.4
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.19,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 11,
+   "duration": 50.0,
+   "at": 20.81
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.33,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 12,
+   "duration": 50.0,
+   "at": 23.17
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.41,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 13,
+   "duration": 50.0,
+   "at": 22.09
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.24,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 14,
+   "duration": 50.0,
+   "at": 22.26
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.08,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 15,
+   "duration": 50.0,
+   "at": 22.92
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.49,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 16,
+   "duration": 50.0,
+   "at": 21.01
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.37,
+   "extra_codes": [
+    "CMD_NO_MOTION"
+   ],
+   "prefault_alarms": [],
+   "seed": 17,
+   "duration": 50.0,
+   "at": 24.13
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.11,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 18,
+   "duration": 50.0,
+   "at": 22.39
+  },
+  {
+   "id": "nav2-odom-dead",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "ODOM_STALE",
+   "hit": true,
+   "ttd": 2.11,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 19,
+   "duration": 50.0,
+   "at": 23.89
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.21,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 0,
+   "duration": 50.0,
+   "at": 22.79
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.17,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 1,
+   "duration": 50.0,
+   "at": 22.33
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.3,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 2,
+   "duration": 50.0,
+   "at": 22.7
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.4,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 3,
+   "duration": 50.0,
+   "at": 21.6
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.17,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 4,
+   "duration": 50.0,
+   "at": 24.33
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.18,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 5,
+   "duration": 50.0,
+   "at": 23.32
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.38,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 6,
+   "duration": 50.0,
+   "at": 20.62
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.42,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 7,
+   "duration": 50.0,
+   "at": 22.08
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.17,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 8,
+   "duration": 50.0,
+   "at": 24.33
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.49,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 9,
+   "duration": 50.0,
+   "at": 24.01
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.22,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 10,
+   "duration": 50.0,
+   "at": 24.78
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.28,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 11,
+   "duration": 50.0,
+   "at": 21.22
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.18,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 12,
+   "duration": 50.0,
+   "at": 20.82
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.44,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 13,
+   "duration": 50.0,
+   "at": 20.56
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.1,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 14,
+   "duration": 50.0,
+   "at": 23.9
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.44,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 15,
+   "duration": 50.0,
+   "at": 20.06
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.12,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 16,
+   "duration": 50.0,
+   "at": 20.88
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.45,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 17,
+   "duration": 50.0,
+   "at": 22.05
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.12,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 18,
+   "duration": 50.0,
+   "at": 23.88
+  },
+  {
+   "id": "nav2-controller-hang",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "NO_CMD_VEL",
+   "hit": true,
+   "ttd": 2.35,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 19,
+   "duration": 50.0,
+   "at": 24.15
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.23,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 0,
+   "duration": 50.0,
+   "at": 23.27
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.11,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 1,
+   "duration": 50.0,
+   "at": 22.39
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.38,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 2,
+   "duration": 50.0,
+   "at": 20.12
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.2,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 3,
+   "duration": 50.0,
+   "at": 23.3
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.32,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 4,
+   "duration": 50.0,
+   "at": 21.18
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.25,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 5,
+   "duration": 50.0,
+   "at": 21.25
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.26,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 6,
+   "duration": 50.0,
+   "at": 24.74
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.13,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 7,
+   "duration": 50.0,
+   "at": 22.37
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.14,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 8,
+   "duration": 50.0,
+   "at": 23.86
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.46,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 9,
+   "duration": 50.0,
+   "at": 20.04
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.22,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 10,
+   "duration": 50.0,
+   "at": 20.28
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.28,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 11,
+   "duration": 50.0,
+   "at": 23.72
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.4,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 12,
+   "duration": 50.0,
+   "at": 20.1
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.12,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 13,
+   "duration": 50.0,
+   "at": 21.38
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.35,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 14,
+   "duration": 50.0,
+   "at": 21.15
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.26,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 15,
+   "duration": 50.0,
+   "at": 24.24
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.14,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 16,
+   "duration": 50.0,
+   "at": 20.86
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.42,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 17,
+   "duration": 50.0,
+   "at": 24.58
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.26,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 18,
+   "duration": 50.0,
+   "at": 23.24
+  },
+  {
+   "id": "nav2-clock-stall",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "CLOCK_STALLED",
+   "hit": true,
+   "ttd": 2.14,
+   "extra_codes": [],
+   "prefault_alarms": [],
+   "seed": 19,
+   "duration": 50.0,
+   "at": 20.86
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 0,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 1,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 2,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 3,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 4,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 5,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 6,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 7,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 8,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 9,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 10,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 11,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 12,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 13,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 14,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 15,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 16,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 17,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 18,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 19,
+   "duration": 60.0
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 0,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 1,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 2,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 3,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 4,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 5,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 6,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 7,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 8,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 9,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 10,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 11,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 12,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 13,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 14,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 15,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 16,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 17,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 18,
+   "duration": 120
+  },
+  {
+   "id": "nav2-healthy-driving-long",
+   "tool": "nav2_doctor",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": false,
+   "alarm_codes": {},
+   "seed": 19,
+   "duration": 120
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.11,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 35.0,
+   "at": 12.39
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.41,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 35.0,
+   "at": 14.09
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.47,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 35.0,
+   "at": 10.53
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.26,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 35.0,
+   "at": 13.24
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.41,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 35.0,
+   "at": 11.59
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.23,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 35.0,
+   "at": 11.77
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.45,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 35.0,
+   "at": 14.55
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.24,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 35.0,
+   "at": 13.26
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.13,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 35.0,
+   "at": 12.37
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.37,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 35.0,
+   "at": 13.13
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.25,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 35.0,
+   "at": 10.75
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.5,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 35.0,
+   "at": 14.0
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.37,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 35.0,
+   "at": 12.63
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.25,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 35.0,
+   "at": 10.75
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.1,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 35.0,
+   "at": 13.4
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.13,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 35.0,
+   "at": 13.37
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.26,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 35.0,
+   "at": 14.24
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.39,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 35.0,
+   "at": 14.61
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.17,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 35.0,
+   "at": 10.33
+  },
+  {
+   "id": "arm-freeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.18,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 35.0,
+   "at": 13.82
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.47,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 35.0,
+   "at": 14.53
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.12,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 35.0,
+   "at": 10.38
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.15,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 35.0,
+   "at": 14.85
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.17,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 35.0,
+   "at": 14.83
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.5,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 35.0,
+   "at": 10.5
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.07,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 35.0,
+   "at": 11.93
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.06,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 35.0,
+   "at": 14.44
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.38,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 35.0,
+   "at": 12.62
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.1,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 35.0,
+   "at": 10.9
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.24,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 35.0,
+   "at": 10.76
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.09,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 35.0,
+   "at": 11.91
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.28,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 35.0,
+   "at": 10.72
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.45,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 35.0,
+   "at": 14.05
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.49,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 35.0,
+   "at": 10.01
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.47,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 35.0,
+   "at": 11.53
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.02,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 35.0,
+   "at": 14.48
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.18,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 35.0,
+   "at": 10.32
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.17,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 35.0,
+   "at": 10.33
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.35,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 35.0,
+   "at": 11.15
+  },
+  {
+   "id": "arm-nan",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_NAN",
+   "hit": true,
+   "ttd": 0.37,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 35.0,
+   "at": 11.63
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.02,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 35.0,
+   "at": 14.48
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.2,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 35.0,
+   "at": 11.8
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.39,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 35.0,
+   "at": 13.61
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.11,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 35.0,
+   "at": 12.39
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.09,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 35.0,
+   "at": 10.91
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.46,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 35.0,
+   "at": 14.54
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.14,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 35.0,
+   "at": 10.36
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.12,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 35.0,
+   "at": 13.38
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.22,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 35.0,
+   "at": 10.78
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.24,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 35.0,
+   "at": 11.26
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.48,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 35.0,
+   "at": 14.02
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.45,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 35.0,
+   "at": 10.05
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.36,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 35.0,
+   "at": 10.14
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.14,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 35.0,
+   "at": 11.86
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.35,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 35.0,
+   "at": 10.65
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.43,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 35.0,
+   "at": 14.57
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.09,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 35.0,
+   "at": 10.41
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.34,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 35.0,
+   "at": 12.66
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.43,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 35.0,
+   "at": 11.07
+  },
+  {
+   "id": "arm-spoof",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_POS",
+   "hit": true,
+   "ttd": 0.19,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 35.0,
+   "at": 14.81
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.23,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 35.0,
+   "at": 11.77
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.16,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 35.0,
+   "at": 10.34
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.26,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 35.0,
+   "at": 10.74
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.07,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 35.0,
+   "at": 13.43
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.14,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 35.0,
+   "at": 10.86
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.23,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 35.0,
+   "at": 14.77
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.13,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 35.0,
+   "at": 13.37
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.51,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 35.0,
+   "at": 10.99
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.35,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 35.0,
+   "at": 11.65
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.12,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 35.0,
+   "at": 14.38
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.09,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 35.0,
+   "at": 13.41
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.3,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 35.0,
+   "at": 13.7
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.34,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 35.0,
+   "at": 12.66
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.35,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 35.0,
+   "at": 10.15
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.23,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 35.0,
+   "at": 10.27
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.11,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 35.0,
+   "at": 12.89
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.17,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 35.0,
+   "at": 12.33
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.34,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 35.0,
+   "at": 12.16
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.42,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 35.0,
+   "at": 13.08
+  },
+  {
+   "id": "arm-noise",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "NOISY_JOINTS",
+   "hit": true,
+   "ttd": 0.07,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 35.0,
+   "at": 13.43
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.38,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 40.0,
+   "at": 10.12
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.07,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 40.0,
+   "at": 14.43
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.43,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 40.0,
+   "at": 13.57
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.33,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 40.0,
+   "at": 11.17
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.32,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 40.0,
+   "at": 12.18
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.43,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 40.0,
+   "at": 12.07
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.07,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 40.0,
+   "at": 11.93
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.06,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 40.0,
+   "at": 11.44
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.22,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 40.0,
+   "at": 14.78
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.44,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 40.0,
+   "at": 12.56
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.31,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 40.0,
+   "at": 12.19
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.38,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 40.0,
+   "at": 10.62
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.37,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 40.0,
+   "at": 11.13
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.36,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 40.0,
+   "at": 10.64
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.33,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 40.0,
+   "at": 14.17
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.18,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 40.0,
+   "at": 10.32
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.21,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 40.0,
+   "at": 10.79
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.55,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 40.0,
+   "at": 11.45
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.28,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 40.0,
+   "at": 10.72
+  },
+  {
+   "id": "arm-lag",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "STREAM_LAG",
+   "hit": true,
+   "ttd": 3.13,
+   "extra_codes": [
+    "JOINT_STATES_STALE",
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 40.0,
+   "at": 11.37
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.5
+   },
+   "seed": 0,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 1,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 3.0
+   },
+   "seed": 2,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 3.0
+   },
+   "seed": 3,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 5.5
+   },
+   "seed": 4,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.5
+   },
+   "seed": 5,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 6,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 7,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.5
+   },
+   "seed": 8,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 3.0
+   },
+   "seed": 9,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 10,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 11,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 12,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 13,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 14,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 3.0
+   },
+   "seed": 15,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 16,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 17,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 18,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-sine",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.5
+   },
+   "seed": 19,
+   "duration": 60.0
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.5
+   },
+   "seed": 0,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 1,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.5
+   },
+   "seed": 2,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 3,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 4,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 5,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 6,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 7,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 8,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 9,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 10,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 11,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 12,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 3.0
+   },
+   "seed": 13,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 14,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 5.5
+   },
+   "seed": 15,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 16,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 17,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 3.0
+   },
+   "seed": 18,
+   "duration": 120
+  },
+  {
+   "id": "arm-healthy-long",
+   "tool": "armdoc",
+   "kind": "healthy",
+   "expect": "none",
+   "false_positive": true,
+   "alarm_codes": {
+    "NOISY_JOINTS": 2.0
+   },
+   "seed": 19,
+   "duration": 120
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.08,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 35.0,
+   "at": 13.42
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.07,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 35.0,
+   "at": 14.43
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.12,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 35.0,
+   "at": 14.88
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.25,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 35.0,
+   "at": 13.75
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.13,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 35.0,
+   "at": 10.37
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.51,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 35.0,
+   "at": 12.49
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.32,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 35.0,
+   "at": 13.18
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.31,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 35.0,
+   "at": 11.19
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.24,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 35.0,
+   "at": 12.26
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.19,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 35.0,
+   "at": 13.81
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.21,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 35.0,
+   "at": 13.79
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.26,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 35.0,
+   "at": 13.74
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.16,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 35.0,
+   "at": 11.84
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.29,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 35.0,
+   "at": 14.21
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.28,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 35.0,
+   "at": 10.22
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.36,
+   "extra_codes": [],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 35.0,
+   "at": 13.64
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.2,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 35.0,
+   "at": 13.8
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.13,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 35.0,
+   "at": 13.37
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.06,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 35.0,
+   "at": 13.44
+  },
+  {
+   "id": "arm-slow",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 2.17,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 35.0,
+   "at": 13.83
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.32,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 35.0,
+   "at": 13.18
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.48,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 35.0,
+   "at": 12.52
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.33,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 35.0,
+   "at": 10.67
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.36,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 35.0,
+   "at": 11.64
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.36,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 35.0,
+   "at": 12.14
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.16,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 35.0,
+   "at": 13.84
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.41,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 35.0,
+   "at": 10.59
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.3,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 35.0,
+   "at": 10.2
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.42,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 35.0,
+   "at": 13.08
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.07,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 35.0,
+   "at": 12.93
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.28,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 35.0,
+   "at": 12.22
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.51,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 35.0,
+   "at": 11.49
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.04,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 35.0,
+   "at": 13.96
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.08,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 35.0,
+   "at": 14.92
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.14,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 35.0,
+   "at": 13.86
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.38,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 35.0,
+   "at": 11.12
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.02,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 35.0,
+   "at": 12.48
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.31,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 35.0,
+   "at": 10.19
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.36,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 35.0,
+   "at": 12.64
+  },
+  {
+   "id": "arm-stutter",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "JOINT_STATES_STALE",
+   "hit": true,
+   "ttd": 3.11,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 35.0,
+   "at": 12.89
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.02,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 35.0,
+   "at": 12.48
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.16,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 35.0,
+   "at": 12.34
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.09,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 35.0,
+   "at": 14.91
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.07,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 35.0,
+   "at": 12.93
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.11,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 35.0,
+   "at": 11.39
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.42,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 35.0,
+   "at": 13.08
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.11,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 35.0,
+   "at": 14.39
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.22,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 35.0,
+   "at": 11.28
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.44,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 35.0,
+   "at": 13.06
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.28,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 35.0,
+   "at": 13.72
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.32,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 35.0,
+   "at": 14.18
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.02,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 35.0,
+   "at": 12.98
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.47,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 35.0,
+   "at": 10.03
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.03,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 35.0,
+   "at": 13.47
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.47,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 35.0,
+   "at": 11.53
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.17,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 35.0,
+   "at": 13.83
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.32,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 35.0,
+   "at": 12.68
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.37,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 35.0,
+   "at": 10.13
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.24,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 35.0,
+   "at": 14.26
+  },
+  {
+   "id": "arm-spike",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "LIMIT_VEL",
+   "hit": true,
+   "ttd": 0.1,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 35.0,
+   "at": 13.4
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.49,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 0,
+   "duration": 35.0,
+   "at": 12.51
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.13,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 1,
+   "duration": 35.0,
+   "at": 10.87
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.14,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 2,
+   "duration": 35.0,
+   "at": 13.36
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.19,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 3,
+   "duration": 35.0,
+   "at": 14.31
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.29,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 4,
+   "duration": 35.0,
+   "at": 13.21
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.02,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 5,
+   "duration": 35.0,
+   "at": 14.48
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.29,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 6,
+   "duration": 35.0,
+   "at": 11.71
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.47,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 7,
+   "duration": 35.0,
+   "at": 11.03
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.36,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 8,
+   "duration": 35.0,
+   "at": 12.64
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.28,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 9,
+   "duration": 35.0,
+   "at": 11.22
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.44,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 10,
+   "duration": 35.0,
+   "at": 11.06
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.11,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 11,
+   "duration": 35.0,
+   "at": 10.89
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.02,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 12,
+   "duration": 35.0,
+   "at": 11.48
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.03,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 13,
+   "duration": 35.0,
+   "at": 13.97
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.02,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 14,
+   "duration": 35.0,
+   "at": 10.48
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.32,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 15,
+   "duration": 35.0,
+   "at": 12.68
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.48,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 16,
+   "duration": 35.0,
+   "at": 12.02
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.29,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 17,
+   "duration": 35.0,
+   "at": 11.21
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.27,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 18,
+   "duration": 35.0,
+   "at": 13.23
+  },
+  {
+   "id": "arm-squeeze",
+   "tool": "armdoc",
+   "kind": "fault",
+   "expect": "EFFORT_SAT",
+   "hit": true,
+   "ttd": 2.48,
+   "extra_codes": [
+    "NOISY_JOINTS"
+   ],
+   "prefault_alarms": [
+    "NOISY_JOINTS"
+   ],
+   "seed": 19,
+   "duration": 35.0,
+   "at": 14.52
+  }
+ ]
+}
