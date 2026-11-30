@@ -86,3 +86,23 @@ def test_missing_tool_folder_gives_a_clear_message(tmp_path):
     with pytest.raises(SystemExit) as e:
         adapters._import_from(str(tmp_path / "nope"))
     assert "tool folder not found" in str(e.value)
+
+
+def test_validate_rejects_nonpositive_or_non_numeric_times():
+    import pytest
+    from doctorbench.scenarios import validate
+    base = {"id": "x", "kind": "fault", "duration": 30, "expect": "CODE", "at": 5, "for": 5, "fault": {}}
+    validate(dict(base))
+    for bad in ({"for": 0}, {"for": -1}, {"at": -2}, {"at": "5"}, {"duration": 0}, {"duration": -3}, {"duration": None}):
+        with pytest.raises(ValueError):
+            validate(dict(base, **bad))
+
+
+def test_load_rejects_empty_or_malformed_yaml(tmp_path):
+    import pytest
+    from doctorbench.scenarios import load
+    for text in ("", "- a\n- b\n", "armdoc: 5\n", "armdoc:\n  - 3\n"):
+        p = tmp_path / "s.yaml"
+        p.write_text(text)
+        with pytest.raises(ValueError):
+            load(str(p))
