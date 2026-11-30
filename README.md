@@ -1,5 +1,19 @@
 # ros2-doctor-bench
 
+**Use it when** you have changed `nav2_doctor` (robot navigation checker) or `armdoc` (robot arm checker) and want to know whether they still report the expected problem on a set of made-up faults.
+
+> **Read this first:** every input is synthetic, and the scenarios and expected findings were written by the author of the tools. This is a regression check, not evidence about real robots, and not a ranking of the tools.
+
+**What you get back:** for each tool, how many faults were detected, how quickly, and how often it raised an alarm on a healthy run. From the original run (`results/bench.md`): 10 of 10 faults detected, 0 of 4 healthy runs with a false alarm.
+
+**First command,** from this folder, with `nav2_doctor`, `armdoc` and `armchaos` checked out next to it (needs `python3` with `pyyaml`):
+
+```bash
+python3 -m doctorbench run --out out/bench.json --nav2-doctor ../nav2_doctor --armdoc ../armdoc --armchaos ../armchaos
+```
+
+## What it is
+
 An offline benchmark that scores two ROS 2 diagnosis tools, `nav2_doctor` and `armdoc`, against a fixed list of fault
 scenarios: how often the expected finding appears (detection rate), how long it takes (time-to-diagnose), and whether
 the tool raises alarms on healthy runs (false positives).
@@ -65,9 +79,9 @@ python3 -m doctorbench report results/bench.json --md results/bench.md
 python3 -m pytest tests
 ```
 
-Tool locations default to `/home/asimov/nav2_doctor` and `/home/asimov/armdoc` (read-only imports, nothing is written
-there); override with `--nav2-doctor PATH` / `--armdoc PATH`. `armchaos` fault models are imported from
-`/home/asimov/armchaos` (`--armchaos PATH`). Needs `python3` with `pyyaml` (and `pytest` for the tests).
+Tool locations default to fixed paths set in `doctorbench/adapters.py` (read-only imports, nothing is written
+there); override with `--nav2-doctor PATH` / `--armdoc PATH` / `--armchaos PATH` (`armchaos` supplies the fault
+models). Needs `python3` with `pyyaml` (and `pytest` for the tests).
 
 ## How scenarios reach the tools
 
@@ -160,9 +174,11 @@ results/seeded.json --md results/seeded.md` (20 seeds, 14 fault scenarios, 4 hea
 The original run was repeated unchanged first: results and traces identical to `results/bench.json`. The four new
 armchaos scenarios, run once without seeds (`results/bench_extra.json`), all hit.
 
+**The `armdoc` false-positive result below is pre-0.6.4** (run on armdoc commit `d0b7bee`, release 0.6.3, with one uncommitted file). It is kept as recorded. The drop-rate study repeated after the fix shows 0/20 (see [Drop-rate study results](#drop-rate-study-results)); no re-run of the full seeded bench on 0.6.4 is saved here.
+
 | Tool | Fault runs | Hits | Healthy runs | False-positive runs | Fault runs with pre-fault alarm |
 |---|---|---|---|---|---|
-| armdoc | 180 | 180 (100%) | 40 | 40 (100%) | 180 |
+| armdoc (pre-0.6.4) | 180 | 180 (100%) | 40 | 40 (100%) | 180 |
 | nav2_doctor | 100 | 100 (100%) | 40 | 0 (0%, 95% CI 0-9%) | 0 |
 
 - No misses and no flaky scenarios: every expected code appeared on every seed (TTD 0.0 to 3.5 s, medians in
@@ -204,3 +220,16 @@ files `results/armdoc_drops.json` and `results/armdoc_drops.md`, produced by the
   trajectory on all three joints) and `stationary` (all three joints held at constant positions, same noise, jitter and
   drops). A mixed stationary/moving arm and per-joint drops are not run.
 - No parameter, rule or condition change after seeing results; the output is kept as produced.
+
+## Drop-rate study results
+
+Healthy `armdoc` runs with a false positive, out of 20, 60 s each, synthetic inputs. Before: `results/armdoc_drops.md`
+(**pre-0.6.4**). After: `results/armdoc_drops_after.md` (with the dropped-message fix released in armdoc 0.6.4; the
+file does not record the armdoc commit). Running the study again on armdoc 0.6.4 (commit `f7cf656`) gave the same table
+as the after file.
+
+| Condition | Drop probability | Before (pre-0.6.4) | After |
+|---|---|---|---|
+| moving | 0% | 0/20 | 0/20 |
+| moving | 0.25%, 0.5%, 1%, 2% (each) | 20/20 (`NOISY_JOINTS`) | 0/20 |
+| stationary | 0% to 2% (each of the five rates) | 0/20 | 0/20 |
