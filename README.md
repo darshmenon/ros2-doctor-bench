@@ -79,7 +79,7 @@ python3 -m doctorbench report results/bench.json --md results/bench.md
 python3 -m pytest tests
 ```
 
-Tool locations default to fixed paths set in `doctorbench/adapters.py` (read-only imports, nothing is written
+Tool locations default to folders next to this one (`../nav2_doctor`, `../armdoc`, `../armchaos`; read-only imports, nothing is written
 there); override with `--nav2-doctor PATH` / `--armdoc PATH` / `--armchaos PATH` (`armchaos` supplies the fault
 models). Needs `python3` with `pyyaml` (and `pytest` for the tests).
 

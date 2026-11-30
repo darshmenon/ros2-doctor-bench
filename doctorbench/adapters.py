@@ -5,8 +5,9 @@ import sys
 
 from .scenarios import REPORT_DT
 
-DEFAULT_PATHS = {"nav2_doctor": "/home/asimov/nav2_doctor", "armdoc": "/home/asimov/armdoc",
-                 "armchaos": "/home/asimov/armchaos"}
+# the tools are expected to be checked out next to this repo; pass --nav2-doctor / --armdoc / --armchaos to override
+_SIBLINGS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DEFAULT_PATHS = {n: os.path.join(_SIBLINGS, n) for n in ("nav2_doctor", "armdoc", "armchaos")}
 
 
 def _import_from(path):
