@@ -11,6 +11,8 @@ DEFAULT_PATHS = {n: os.path.join(_SIBLINGS, n) for n in ("nav2_doctor", "armdoc"
 
 
 def _import_from(path):
+    if not os.path.isdir(path):
+        raise SystemExit(f"doctorbench: tool folder not found: {path} (check it out next to this repo or pass --nav2-doctor / --armdoc / --armchaos)")
     if path not in sys.path:
         sys.path.insert(0, path)
 

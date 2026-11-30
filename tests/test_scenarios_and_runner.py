@@ -79,3 +79,10 @@ def test_cli_run_is_deterministic(tmp_path):
     ja, jb = json.load(open(a)), json.load(open(b))
     assert ja["results"] == jb["results"] and ja["traces"] == jb["traces"]
     assert set(ja["summary"]) == {"armdoc", "nav2_doctor", "overall"}
+
+
+def test_missing_tool_folder_gives_a_clear_message(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit) as e:
+        adapters._import_from(str(tmp_path / "nope"))
+    assert "tool folder not found" in str(e.value)
