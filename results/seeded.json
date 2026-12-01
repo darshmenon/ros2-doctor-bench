@@ -3,22 +3,22 @@
  "mode": "seeded",
  "seeds": 20,
  "scenario_files": [
-  "/home/asimov/ros2-doctor-bench/scenarios.yaml",
-  "/home/asimov/ros2-doctor-bench/scenarios_armchaos_extra.yaml"
+  "./scenarios.yaml",
+  "./scenarios_armchaos_extra.yaml"
  ],
  "tools": {
   "nav2_doctor": {
-   "path": "/home/asimov/nav2_doctor",
+   "path": "../nav2_doctor",
    "commit": "f9904c6",
    "uncommitted_files": 2
   },
   "armdoc": {
-   "path": "/home/asimov/armdoc",
+   "path": "../armdoc",
    "commit": "d0b7bee",
    "uncommitted_files": 1
   },
   "armchaos": {
-   "path": "/home/asimov/armchaos",
+   "path": "../armchaos",
    "commit": "c84304f",
    "uncommitted_files": 0
   }
