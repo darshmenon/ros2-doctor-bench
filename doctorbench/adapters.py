@@ -85,14 +85,17 @@ def run_arm(s, paths=None):
     paths = paths or {}
     _import_from(paths.get("armdoc", DEFAULT_PATHS["armdoc"]))
     _import_from(paths.get("armchaos", DEFAULT_PATHS["armchaos"]))
-    from armdoc.core import Config, State, evaluate, feed_joints
+    import math
+    from armdoc.core import Config, State, evaluate, feed_joints, stall_then_succeeded
     from armchaos.faults import Sample, make_fault
     st = State(t0=0.0)
     st.limits = dict(ARM_LIMITS)
     st.controllers = list(ARM_CONTROLLERS)
     cfg = Config()
     fault = None
-    if s["kind"] == "fault":
+    goal = s.get("goal")          # {start, end, peak, [stall_at, stall_for, stall_err]}: a goal that ends SUCCEEDED
+    goal_done = False
+    if s["kind"] == "fault" and not goal:
         fault = make_fault(s["fault"]["name"], **s["fault"].get("params", {}))
     at, end = s.get("at"), s.get("at", 0) + s.get("for", 0)
     dt = 1.0 / ARM_HZ
@@ -113,6 +116,19 @@ def run_arm(s, paths=None):
         for o in out:
             lag = t - o.stamp if o.stamp is not None else None
             feed_joints(st, t, o.names, o.pos, o.vel, o.eff, lag=lag)
+        if goal:
+            gs, ge = goal["start"], goal["end"]
+            if gs <= t < ge:
+                err = 0.1 + (goal.get("peak", 0.6) - 0.1) * math.sin(math.pi * (t - gs) / (ge - gs))
+                sa = goal.get("stall_at")
+                if sa is not None and sa <= t < sa + goal["stall_for"]:
+                    err = goal["stall_err"]
+                st.goal_err.append((t, err))
+            elif t >= ge and not goal_done:
+                goal_done = True
+                res = stall_then_succeeded(st.goal_err, gs, ge, cfg)
+                if res:
+                    st.stall_events.append((t, res[0], res[1]))
         if t + 1e-9 >= next_report:
             trace.append({"t": round(t, 3), "findings": [[f.level, f.code] for f in evaluate(st, t, cfg)]})
             next_report += REPORT_DT

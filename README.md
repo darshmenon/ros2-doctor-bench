@@ -233,3 +233,11 @@ as the after file.
 | moving | 0% | 0/20 | 0/20 |
 | moving | 0.25%, 0.5%, 1%, 2% (each) | 20/20 (`NOISY_JOINTS`) | 0/20 |
 | stationary | 0% to 2% (each of the five rates) | 0/20 | 0/20 |
+
+### Addendum: goal-stall scenarios (`scenarios_goal_stall.yaml`)
+
+Four synthetic scenarios for armdoc's `STALL_THEN_SUCCEEDED` (a goal that ends SUCCEEDED while tracking error sat above 1.0 rad), written before the first run: two stalls (5 s and 1 s at 4.3 rad) and two controls (a normal 0.63 rad move, and a 0.3 s blip). Same hit rule as above. Result (`results/goal_stall.md`): 2 of 2 stalls detected, 0 of 2 controls alarmed. These are made-up error curves shaped after the UR3 traces, so this checks the rule's logic only; it does not show how the rule behaves on real robot data, and the 1.0 rad threshold was set from the same traces the curves imitate.
+
+```bash
+python3 -m doctorbench run --scenarios scenarios_goal_stall.yaml --out results/goal_stall.json --md results/goal_stall.md --nav2-doctor ../nav2_doctor --armdoc ../armdoc --armchaos ../armchaos
+```

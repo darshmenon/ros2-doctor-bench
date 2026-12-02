@@ -1,0 +1,14 @@
+# armdoc STALL_THEN_SUCCEEDED scenarios, written before the first run. Synthetic: a trajectory goal whose controller
+# error is a smooth bump (peak 0.6 rad, like a normal UR3 move) that ends SUCCEEDED. Faults add a stretch where the
+# error sits at 4.3 rad (a stall seen in the UR3 traces). Controls have no stall, or a 0.3 s blip (under the 0.5 s rule).
+# The fault window `at`..`at+for` is inside the goal; the goal ends 0.5 s after it, and the hit window allows 2 s more.
+armdoc:
+  - {id: goal-stall-long,  kind: fault, at: 8, for: 5, duration: 25,
+     goal: {start: 2, end: 13.5, peak: 0.6, stall_at: 8, stall_for: 5, stall_err: 4.3}, fault: {name: goal_stall},
+     expect: STALL_THEN_SUCCEEDED}
+  - {id: goal-stall-short, kind: fault, at: 8, for: 1, duration: 25,
+     goal: {start: 2, end: 9.5, peak: 0.6, stall_at: 8, stall_for: 1, stall_err: 4.3}, fault: {name: goal_stall},
+     expect: STALL_THEN_SUCCEEDED}
+  - {id: goal-clean-normal, kind: healthy, duration: 25, goal: {start: 2, end: 12, peak: 0.63}, expect: none}
+  - {id: goal-clean-blip,   kind: healthy, duration: 25,
+     goal: {start: 2, end: 12, peak: 0.6, stall_at: 6, stall_for: 0.3, stall_err: 4.3}, expect: none}
