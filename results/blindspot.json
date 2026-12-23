@@ -1,0 +1,622 @@
+{
+ "schema_version": 1,
+ "tool": "doctorbench-blindspot",
+ "version": "0.1.0",
+ "status": "ok",
+ "exit_code": 0,
+ "findings": [],
+ "label": "synthetic scenarios, author-written",
+ "seeds": 20,
+ "doctors": [
+  "nav2_doctor",
+  "armdoc"
+ ],
+ "blind_spots": [],
+ "per_doctor": {
+  "nav2_doctor": {
+   "faults": 14,
+   "faults_detected": 5,
+   "fault_rate": 0.35714285714285715,
+   "fault_ci": [
+    0.16344490737202735,
+    0.6123599531785959
+   ],
+   "runs": 280,
+   "run_hits": 100,
+   "run_rate": 0.35714285714285715,
+   "run_ci": [
+    0.3032990474004104,
+    0.4148536123929391
+   ],
+   "own_domain_faults": 5,
+   "own_domain_detected": 5,
+   "cross_domain_faults": 9,
+   "cross_domain_detected": 0
+  },
+  "armdoc": {
+   "faults": 14,
+   "faults_detected": 9,
+   "fault_rate": 0.6428571428571429,
+   "fault_ci": [
+    0.3876400468214042,
+    0.8365550926279727
+   ],
+   "runs": 280,
+   "run_hits": 180,
+   "run_rate": 0.6428571428571429,
+   "run_ci": [
+    0.585146387607061,
+    0.6967009525995896
+   ],
+   "own_domain_faults": 9,
+   "own_domain_detected": 9,
+   "cross_domain_faults": 5,
+   "cross_domain_detected": 0
+  }
+ },
+ "matrix": [
+  {
+   "fault_id": "nav2fi.hang.bridge",
+   "scenario": "nav2-bridge-hang",
+   "domain": "nav2_doctor",
+   "expect": "TF_FREEZE",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 2.28,
+     "detected": true,
+     "codes": [
+      "TF_FREEZE"
+     ]
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "nav2fi.mute.scan",
+   "scenario": "nav2-scan-dead",
+   "domain": "nav2_doctor",
+   "expect": "SCAN_STALE",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 2.175,
+     "detected": true,
+     "codes": [
+      "SCAN_STALE"
+     ]
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "nav2fi.mute.odom",
+   "scenario": "nav2-odom-dead",
+   "domain": "nav2_doctor",
+   "expect": "ODOM_STALE",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 2.22,
+     "detected": true,
+     "codes": [
+      "ODOM_STALE"
+     ]
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "nav2fi.hang.controller",
+   "scenario": "nav2-controller-hang",
+   "domain": "nav2_doctor",
+   "expect": "NO_CMD_VEL",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 2.25,
+     "detected": true,
+     "codes": [
+      "NO_CMD_VEL"
+     ]
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "nav2fi.mute.clock",
+   "scenario": "nav2-clock-stall",
+   "domain": "nav2_doctor",
+   "expect": "CLOCK_STALLED",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 2.255,
+     "detected": true,
+     "codes": [
+      "CLOCK_STALLED"
+     ]
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.freeze",
+   "scenario": "arm-freeze",
+   "domain": "armdoc",
+   "expect": "JOINT_STATES_STALE",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 2.255,
+     "detected": true,
+     "codes": [
+      "JOINT_STATES_STALE"
+     ]
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.nan",
+   "scenario": "arm-nan",
+   "domain": "armdoc",
+   "expect": "JOINT_NAN",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 0.21,
+     "detected": true,
+     "codes": [
+      "JOINT_NAN"
+     ]
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.spoof",
+   "scenario": "arm-spoof",
+   "domain": "armdoc",
+   "expect": "LIMIT_POS",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 0.22999999999999998,
+     "detected": true,
+     "codes": [
+      "LIMIT_POS"
+     ]
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.noise",
+   "scenario": "arm-noise",
+   "domain": "armdoc",
+   "expect": "NOISY_JOINTS",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 0.23,
+     "detected": true,
+     "codes": [
+      "NOISY_JOINTS"
+     ]
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.lag",
+   "scenario": "arm-lag",
+   "domain": "armdoc",
+   "expect": "STREAM_LAG",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 3.325,
+     "detected": true,
+     "codes": [
+      "STREAM_LAG"
+     ]
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.slow",
+   "scenario": "arm-slow",
+   "domain": "armdoc",
+   "expect": "JOINT_STATES_STALE",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 2.205,
+     "detected": true,
+     "codes": [
+      "JOINT_STATES_STALE"
+     ]
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.stutter",
+   "scenario": "arm-stutter",
+   "domain": "armdoc",
+   "expect": "JOINT_STATES_STALE",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 3.315,
+     "detected": true,
+     "codes": [
+      "JOINT_STATES_STALE"
+     ]
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.spike",
+   "scenario": "arm-spike",
+   "domain": "armdoc",
+   "expect": "LIMIT_VEL",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 0.195,
+     "detected": true,
+     "codes": [
+      "LIMIT_VEL"
+     ]
+    }
+   },
+   "blind": false
+  },
+  {
+   "fault_id": "armchaos.squeeze",
+   "scenario": "arm-squeeze",
+   "domain": "armdoc",
+   "expect": "EFFORT_SAT",
+   "cells": {
+    "nav2_doctor": {
+     "doctor": "nav2_doctor",
+     "own_domain": false,
+     "runs": 20,
+     "hits": 0,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.16113012549493322
+     ],
+     "ttd_median_s": null,
+     "detected": false,
+     "codes": []
+    },
+    "armdoc": {
+     "doctor": "armdoc",
+     "own_domain": true,
+     "runs": 20,
+     "hits": 20,
+     "rate": 1.0,
+     "ci": [
+      0.8388698745050667,
+      1.0
+     ],
+     "ttd_median_s": 2.285,
+     "detected": true,
+     "codes": [
+      "EFFORT_SAT"
+     ]
+    }
+   },
+   "blind": false
+  }
+ ],
+ "tools": {
+  "nav2_doctor": {
+   "path": "/home/asimov/nav2_doctor",
+   "commit": "4e3a7eb",
+   "uncommitted_files": 10
+  },
+  "armdoc": {
+   "path": "/home/asimov/armdoc",
+   "commit": "47604d9",
+   "uncommitted_files": 7
+  },
+  "armchaos": {
+   "path": "/home/asimov/armchaos",
+   "commit": "bb51738",
+   "uncommitted_files": 6
+  }
+ }
+}

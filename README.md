@@ -4,6 +4,8 @@
 
 > **Read this first:** every input is synthetic, and the scenarios and expected findings were written by the author of the tools. This is a regression check, not evidence about real robots, and not a ranking of the tools.
 
+**Headline:** the seeded section (20 seeds per scenario, with Wilson 95% intervals) is the number to quote; the single-seed run below has 10 fault and 4 healthy scenarios and is too small for rates. See "Seeded results".
+
 **What you get back:** for each tool, how many faults were detected, how quickly, and how often it raised an alarm on a healthy run. From the original run (`results/bench.md`): 10 of 10 faults detected, 0 of 4 healthy runs with a false alarm.
 
 **First command,** from this folder, with `nav2_doctor`, `armdoc` and `armchaos` checked out next to it (needs `python3` with `pyyaml`):
@@ -234,6 +236,12 @@ as the after file.
 | moving | 0.25%, 0.5%, 1%, 2% (each) | 20/20 (`NOISY_JOINTS`) | 0/20 |
 | stationary | 0% to 2% (each of the five rates) | 0/20 | 0/20 |
 
+## Blind-spot map (2026-12-24, `results/blindspot.md`, `results/blindspot.json`)
+
+**Synthetic scenarios, author-written.** `python3 -m doctorbench blindspot --md results/blindspot.md --json results/blindspot.json` runs every doctor the bench can run offline (`nav2_doctor`, `armdoc`) on every fault scenario (14, 20 seeds each, the seeded harness unchanged) and prints a fault x doctor matrix: flagged seeds, median time-to-detect, a column for "any doctor", the list of faults nobody flags, and a per-doctor rate with Wilson 95% intervals. The JSON is the shared envelope (`schema_version` 1, `BLIND_SPOT` and `CROSS_DOMAIN_FLAG` findings) plus the full matrix. Every fault scenario now has a `fault_id` (`armchaos.<model>` or `nav2fi.hang|mute.<target>`; `mute` is a single-stream silence written for this bench, `hang` is what `nav2_fault_inject` does to a node).
+
+Rules: the doctor of the scenario's own domain must show the expected code (the normal hit rule); the other doctor sees a fault-free stream of its own domain and counts only if it raises a new WARN/ERROR in the fault window. A cell is YES at 10 of 20 seeds. Result of the one run: no fault is unflagged (0 of 14), and no doctor flags anything outside its own domain (0 of 14 cross cells), so the map has no blind spot and no cross-domain hit. That is because every scenario was written for a doctor that has a check for it, not evidence that nothing is missed; the map shows blind spots only once scenarios exist for faults no doctor was written for (for example `slam_doctor` and `percept_doctor` have no offline adapter here, and the `scenarios_goal_stall.yaml` faults are not run seeded). Pooled run intervals are optimistic (runs are not independent).
+
 ### Addendum: goal-stall scenarios (`scenarios_goal_stall.yaml`)
 
 Four synthetic scenarios for armdoc's `STALL_THEN_SUCCEEDED` (a goal that ends SUCCEEDED while tracking error sat above 1.0 rad), written before the first run: two stalls (5 s and 1 s at 4.3 rad) and two controls (a normal 0.63 rad move, and a 0.3 s blip). Same hit rule as above. Result (`results/goal_stall.md`): 2 of 2 stalls detected, 0 of 2 controls alarmed. These are made-up error curves shaped after the UR3 traces, so this checks the rule's logic only; it does not show how the rule behaves on real robot data, and the 1.0 rad threshold was set from the same traces the curves imitate.
@@ -241,3 +249,19 @@ Four synthetic scenarios for armdoc's `STALL_THEN_SUCCEEDED` (a goal that ends S
 ```bash
 python3 -m doctorbench run --scenarios scenarios_goal_stall.yaml --out results/goal_stall.json --md results/goal_stall.md --nav2-doctor ../nav2_doctor --armdoc ../armdoc --armchaos ../armchaos
 ```
+
+## Tested on
+
+Only what was actually run (dates are when):
+- 2026-12-19: the unit tests (`python3 -m pytest -q`), 27 pass, Python 3.10 on Ubuntu 22.04, no ROS simulation. Results described elsewhere in this README were produced by the author earlier and were not rerun on this date.
+
+## Works well with
+
+| Repo | How |
+|---|---|
+| [nav2_doctor](https://github.com/darshmenon/nav2_doctor) | scored |
+| [armdoc](https://github.com/darshmenon/armdoc) | scored |
+| [armchaos](https://github.com/darshmenon/armchaos) | fault ideas |
+| [ros2-doctor-tools](https://github.com/darshmenon/ros2-doctor-tools) | uses or checks this repo |
+
+More robotics tools and stacks: [github.com/darshmenon](https://github.com/darshmenon?tab=repositories). If this helps you, a star on the repos you use is appreciated.

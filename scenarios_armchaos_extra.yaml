@@ -7,11 +7,11 @@
 # All four have a documented code, so none is left without an expectation. The armchaos README says for slow/stutter
 # that armdoc reports "stale", not "slow"/"stuttering": the scenarios inherit that, they do not test for a rate code.
 armdoc:
-  - {id: arm-slow,     kind: fault, at: 10, for: 8, duration: 30,
+  - {id: arm-slow,     kind: fault, fault_id: armchaos.slow, at: 10, for: 8, duration: 30,
      fault: {name: slow, params: {hz: 0.2}}, expect: JOINT_STATES_STALE}
-  - {id: arm-stutter,  kind: fault, at: 10, for: 8, duration: 30,
+  - {id: arm-stutter,  kind: fault, fault_id: armchaos.stutter, at: 10, for: 8, duration: 30,
      fault: {name: stutter, params: {up: 1.0, down: 4.0}}, expect: JOINT_STATES_STALE}
-  - {id: arm-spike,    kind: fault, at: 10, for: 8, duration: 30,
+  - {id: arm-spike,    kind: fault, fault_id: armchaos.spike, at: 10, for: 8, duration: 30,
      fault: {name: spike, params: {joint: j1, velocity: 10.0}}, expect: LIMIT_VEL}
-  - {id: arm-squeeze,  kind: fault, at: 10, for: 8, duration: 30,
+  - {id: arm-squeeze,  kind: fault, fault_id: armchaos.squeeze, at: 10, for: 8, duration: 30,
      fault: {name: squeeze, params: {joint: j1, effort: 100.0}}, expect: EFFORT_SAT}

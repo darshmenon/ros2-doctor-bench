@@ -106,3 +106,12 @@ def test_load_rejects_empty_or_malformed_yaml(tmp_path):
         p.write_text(text)
         with pytest.raises(ValueError):
             load(str(p))
+
+
+def test_all_shipped_scenario_files_load_with_unique_ids():
+    import glob
+    from doctorbench.scenarios import load
+    ids = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "scenarios*.yaml"))):
+        ids += [s["id"] for s in load(f)]
+    assert ids and len(set(ids)) == len(ids)

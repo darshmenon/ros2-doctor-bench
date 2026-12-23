@@ -8,7 +8,7 @@ from . import __version__
 from .adapters import DEFAULT_PATHS, run_scenario
 from .scenarios import load
 from .score import markdown, score_scenario, summarize
-from . import seeded
+from . import blindspot, seeded
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -76,6 +76,21 @@ def cmd_seeded(a):
             f.write(text)
 
 
+def cmd_blindspot(a):
+    paths = {"nav2_doctor": a.nav2_doctor, "armdoc": a.armdoc, "armchaos": a.armchaos}
+    scenarios = [s for f in a.scenarios for s in load(f)]
+    if len({s["id"] for s in scenarios}) != len(scenarios):
+        raise ValueError("duplicate scenario ids across files")
+    res = blindspot.build(scenarios, a.seeds, paths)
+    text = blindspot.markdown(res)
+    print(text)
+    if a.md:
+        with open(a.md, "w") as f:
+            f.write(text)
+    if a.json:
+        blindspot.write(a.json, blindspot.envelope(res, tool_meta(paths)))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="doctorbench")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -97,6 +112,16 @@ def main(argv=None):
     z.add_argument("--armdoc", default=DEFAULT_PATHS["armdoc"])
     z.add_argument("--armchaos", default=DEFAULT_PATHS["armchaos"])
     z.set_defaults(fn=cmd_seeded)
+    b = sub.add_parser("blindspot", help="every doctor on every fault scenario: detection matrix and blind spots")
+    b.add_argument("--scenarios", nargs="+", default=[os.path.join(HERE, "scenarios.yaml"),
+                                                       os.path.join(HERE, "scenarios_armchaos_extra.yaml")])
+    b.add_argument("--seeds", type=int, default=20)
+    b.add_argument("--md", help="write the markdown matrix here")
+    b.add_argument("--json", help="write the shared JSON envelope here")
+    b.add_argument("--nav2-doctor", default=DEFAULT_PATHS["nav2_doctor"])
+    b.add_argument("--armdoc", default=DEFAULT_PATHS["armdoc"])
+    b.add_argument("--armchaos", default=DEFAULT_PATHS["armchaos"])
+    b.set_defaults(fn=cmd_blindspot)
     q = sub.add_parser("report")
     q.add_argument("json")
     q.add_argument("--md")
