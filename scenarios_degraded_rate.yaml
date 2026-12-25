@@ -1,0 +1,14 @@
+# Degraded-rate scenarios for nav2_doctor, synthetic, written BEFORE the first run (2026-12-25) by the tool's author.
+# A stream keeps publishing but slower (fault.rates: stream -> Hz during the window). Normal rates: scan 10, odom 20.
+# Expectations are what a user would want reported, not what the doctor is known to report:
+#   scan at 0.2 Hz (5 s gaps, longer than the 2 s stale threshold) -> SCAN_STALE
+#   scan at 3 Hz and odom at 3 Hz (slow but never stale) -> MIN_RATE (nav2_doctor only has this check when --min-rate is given;
+#     the bench does not pass it, so a miss here is a real finding about the default configuration, not a bug in the bench)
+# Not a measure of real robots: the rates are made up.
+nav2_doctor:
+  - {id: nav2-scan-slow-stale, kind: fault, fault_id: nav2fi.slow.scan_stale, at: 20, for: 12, duration: 45,
+     fault: {rates: {scan: 0.2}}, expect: SCAN_STALE}
+  - {id: nav2-scan-3hz,        kind: fault, fault_id: nav2fi.slow.scan_3hz, at: 20, for: 10, duration: 45,
+     fault: {rates: {scan: 3}}, expect: MIN_RATE}
+  - {id: nav2-odom-3hz,        kind: fault, fault_id: nav2fi.slow.odom_3hz, at: 20, for: 10, duration: 45,
+     fault: {rates: {odom: 3}}, expect: MIN_RATE}

@@ -1,0 +1,2541 @@
+{
+ "bench_version": "0.1.0",
+ "tools": {
+  "nav2_doctor": {
+   "path": "/home/asimov/nav2_doctor",
+   "commit": "a06c755",
+   "uncommitted_files": 2
+  },
+  "armdoc": {
+   "path": "/home/asimov/armdoc",
+   "commit": "0d03049",
+   "uncommitted_files": 2
+  },
+  "armchaos": {
+   "path": "/home/asimov/armchaos",
+   "commit": "286df86",
+   "uncommitted_files": 1
+  }
+ },
+ "results": [
+  {
+   "id": "nav2-scan-slow-stale",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "SCAN_STALE",
+   "hit": true,
+   "ttd": 2.5,
+   "extra_codes": [],
+   "prefault_alarms": []
+  },
+  {
+   "id": "nav2-scan-3hz",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "MIN_RATE",
+   "hit": false,
+   "ttd": null,
+   "extra_codes": [],
+   "prefault_alarms": []
+  },
+  {
+   "id": "nav2-odom-3hz",
+   "tool": "nav2_doctor",
+   "kind": "fault",
+   "expect": "MIN_RATE",
+   "hit": false,
+   "ttd": null,
+   "extra_codes": [],
+   "prefault_alarms": []
+  }
+ ],
+ "summary": {
+  "nav2_doctor": {
+   "fault_scenarios": 3,
+   "hits": 1,
+   "detection_rate": 0.3333333333333333,
+   "ttd_median_s": 2.5,
+   "ttd_max_s": 2.5,
+   "healthy_runs": 0,
+   "healthy_false_positives": 0,
+   "false_positive_rate": null,
+   "prefault_alarm_scenarios": 0
+  },
+  "overall": {
+   "fault_scenarios": 3,
+   "hits": 1,
+   "detection_rate": 0.3333333333333333,
+   "ttd_median_s": 2.5,
+   "ttd_max_s": 2.5,
+   "healthy_runs": 0,
+   "healthy_false_positives": 0,
+   "false_positive_rate": null,
+   "prefault_alarm_scenarios": 0
+  }
+ },
+ "traces": {
+  "nav2-scan-slow-stale": [
+   {
+    "t": 0.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 0.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 1.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 1.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 2.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 2.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 3.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 3.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 4.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 4.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 5.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 5.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 6.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 6.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 7.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 7.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 8.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 8.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 9.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 9.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 10.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 10.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 11.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 11.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 12.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 12.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 13.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 13.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 14.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 14.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 15.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 15.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 16.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 16.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 17.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 17.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 18.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 18.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 19.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 19.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 20.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 20.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 21.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 21.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 22.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 22.5,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 23.0,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 23.5,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 24.0,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 24.5,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 25.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 25.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 26.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 26.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 27.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 27.5,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 28.0,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 28.5,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 29.0,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 29.5,
+    "findings": [
+     [
+      "ERROR",
+      "SCAN_STALE"
+     ]
+    ]
+   },
+   {
+    "t": 30.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 30.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 31.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 31.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 32.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 32.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 33.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 33.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 34.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 34.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 35.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 35.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 36.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 36.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 37.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 37.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 38.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 38.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 39.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 39.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 40.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 40.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 41.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 41.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 42.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 42.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 43.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 43.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 44.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 44.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 45.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   }
+  ],
+  "nav2-scan-3hz": [
+   {
+    "t": 0.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 0.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 1.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 1.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 2.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 2.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 3.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 3.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 4.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 4.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 5.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 5.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 6.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 6.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 7.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 7.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 8.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 8.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 9.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 9.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 10.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 10.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 11.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 11.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 12.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 12.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 13.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 13.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 14.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 14.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 15.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 15.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 16.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 16.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 17.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 17.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 18.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 18.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 19.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 19.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 20.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 20.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 21.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 21.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 22.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 22.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 23.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 23.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 24.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 24.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 25.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 25.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 26.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 26.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 27.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 27.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 28.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 28.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 29.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 29.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 30.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 30.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 31.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 31.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 32.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 32.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 33.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 33.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 34.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 34.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 35.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 35.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 36.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 36.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 37.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 37.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 38.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 38.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 39.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 39.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 40.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 40.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 41.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 41.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 42.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 42.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 43.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 43.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 44.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 44.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 45.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   }
+  ],
+  "nav2-odom-3hz": [
+   {
+    "t": 0.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 0.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 1.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 1.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 2.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 2.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 3.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 3.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 4.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 4.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 5.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 5.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 6.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 6.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 7.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 7.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 8.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 8.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 9.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 9.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 10.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 10.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 11.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 11.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 12.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 12.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 13.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 13.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 14.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 14.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 15.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 15.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 16.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 16.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 17.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 17.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 18.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 18.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 19.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 19.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 20.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 20.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 21.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 21.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 22.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 22.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 23.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 23.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 24.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 24.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 25.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 25.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 26.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 26.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 27.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 27.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 28.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 28.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 29.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 29.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 30.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 30.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 31.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 31.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 32.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 32.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 33.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 33.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 34.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 34.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 35.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 35.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 36.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 36.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 37.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 37.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 38.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 38.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 39.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 39.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 40.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 40.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 41.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 41.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 42.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 42.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 43.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 43.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 44.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 44.5,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   },
+   {
+    "t": 45.0,
+    "findings": [
+     [
+      "OK",
+      "HEALTHY"
+     ]
+    ]
+   }
+  ]
+ }
+}

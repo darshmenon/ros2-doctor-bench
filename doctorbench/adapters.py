@@ -31,6 +31,7 @@ def run_nav2(s, path=None):
     for n in NAV_SERVERS:
         d.lifecycle[n] = "active"
     silent = set(s.get("fault", {}).get("streams", []))
+    slowed = s.get("fault", {}).get("rates", {})     # stream -> Hz while the fault is active (degraded, not silent)
     at, end = s.get("at"), (s.get("at", 0) + s.get("for", 0))
     dt = 0.05
     steps = int(round(s["duration"] / dt))
@@ -41,6 +42,8 @@ def run_nav2(s, path=None):
         x += NAV_SPEED * dt
         faulted = at is not None and at <= t < end
         for name, hz in NAV_STREAM_HZ.items():
+            if faulted and name in slowed:
+                hz = slowed[name]
             if i % int(round(1 / (hz * dt))) != 0 or (faulted and name in silent):
                 continue
             if name == "clock":

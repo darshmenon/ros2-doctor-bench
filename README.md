@@ -130,6 +130,10 @@ would be replaced by a launcher.
 
 ## Results (one full run, `results/bench.json`, `results/bench.md`)
 
+Before a run, `python3 -m doctorbench lock` writes the pass criteria of every scenario to `results/pass_rules.md` and hashes them with [run_hygiene](https://github.com/darshmenon/run_hygiene); after it, `python3 -m doctorbench verify results/seeded.json` fails if the rules were edited or locked after the results.
+
+Degraded-rate scenarios (`scenarios_degraded_rate.yaml`, synthetic, expectations written before the first run, result in `results/degraded_rate.md`): a stream that keeps publishing but slowly. Scan at 0.2 Hz is caught as `SCAN_STALE`; scan or odometry at 3 Hz is missed (0 of 2), because nav2_doctor only checks rates when `--min-rate` is given and the bench does not pass it. One run, made-up rates, not real robots.
+
 Run with `python3 -m doctorbench run --out results/bench.json --md results/bench.md`; 20 tests pass.
 
 ## Summary

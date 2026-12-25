@@ -91,6 +91,49 @@ def cmd_blindspot(a):
         blindspot.write(a.json, blindspot.envelope(res, tool_meta(paths)))
 
 
+def pass_rules_text(scenarios, seeds=20):
+    """The pass criteria as text, written before a run: one line per scenario, sorted by id, so the same
+    scenario files always give the same bytes (and the same hash)."""
+    lines = ["# Pass rules (written before the run)", "",
+             f"Seeded run: {seeds} seeds per scenario. A fault scenario passes a seed when the expected code is reported "
+             "while the fault is active; a healthy control passes a seed when no ERROR is reported.", ""]
+    for s in sorted(scenarios, key=lambda x: x["id"]):
+        if s["kind"] == "fault":
+            lines.append(f"- {s['id']} ({s['tool']}): expect {s['expect']} within the fault window "
+                         f"[{s['at']}, {s['at'] + s['for']}) s of {s['duration']} s")
+        else:
+            lines.append(f"- {s['id']} ({s['tool']}): healthy control, expect none over {s['duration']} s")
+    return "\n".join(lines) + "\n"
+
+
+def _ledger():
+    try:
+        from run_hygiene import ledger
+    except ImportError:
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), "run_hygiene"))
+        try:
+            from run_hygiene import ledger
+        except ImportError:
+            raise SystemExit("run_hygiene is needed for lock/verify: pip install run-hygiene or put it next to this repo")
+    return ledger
+
+
+def cmd_lock(a):
+    scenarios = [s for f in a.scenarios for s in load(f)]
+    with open(a.rules, "w") as f:
+        f.write(pass_rules_text(scenarios, a.seeds))
+    e = _ledger().lock(a.rules)
+    print(f"locked {a.rules} sha256 {e['sha256'][:12]}; run `doctorbench verify` after the run")
+
+
+def cmd_verify(a):
+    ok, msgs = _ledger().verify(a.rules, result_files=a.results)
+    for m in msgs:
+        print(m)
+    print("OK: pass rules unchanged since the lock" if ok else "FAILED")
+    raise SystemExit(0 if ok else 1)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="doctorbench")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -122,6 +165,16 @@ def main(argv=None):
     b.add_argument("--armdoc", default=DEFAULT_PATHS["armdoc"])
     b.add_argument("--armchaos", default=DEFAULT_PATHS["armchaos"])
     b.set_defaults(fn=cmd_blindspot)
+    default_sc = [os.path.join(HERE, "scenarios.yaml"), os.path.join(HERE, "scenarios_armchaos_extra.yaml")]
+    k = sub.add_parser("lock", help="write the pass criteria for every scenario and lock them (needs run_hygiene) before running")
+    k.add_argument("--scenarios", nargs="+", default=default_sc)
+    k.add_argument("--seeds", type=int, default=20)
+    k.add_argument("--rules", default=os.path.join(HERE, "results", "pass_rules.md"))
+    k.set_defaults(fn=cmd_lock)
+    v = sub.add_parser("verify", help="check the locked pass criteria were not edited, and were locked before the results")
+    v.add_argument("--rules", default=os.path.join(HERE, "results", "pass_rules.md"))
+    v.add_argument("results", nargs="*", help="result files whose mtime must be later than the lock")
+    v.set_defaults(fn=cmd_verify)
     q = sub.add_parser("report")
     q.add_argument("json")
     q.add_argument("--md")

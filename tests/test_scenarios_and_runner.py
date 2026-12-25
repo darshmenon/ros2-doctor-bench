@@ -115,3 +115,40 @@ def test_all_shipped_scenario_files_load_with_unique_ids():
     for f in sorted(glob.glob(os.path.join(ROOT, "scenarios*.yaml"))):
         ids += [s["id"] for s in load(f)]
     assert ids and len(set(ids)) == len(ids)
+
+
+def test_pass_rules_are_deterministic_and_cover_every_scenario():
+    from doctorbench.cli import pass_rules_text
+    sc = load(SC)
+    t1, t2 = pass_rules_text(sc), pass_rules_text(list(reversed(sc)))
+    assert t1 == t2
+    assert all(s["id"] in t1 for s in sc)
+    assert "expect none" in t1 and "TF_FREEZE" in t1
+
+
+def test_lock_then_edit_then_verify_fails(tmp_path, capsys):
+    from doctorbench import cli
+    try:
+        cli._ledger()
+    except SystemExit:
+        pytest.skip("run_hygiene not available")
+    rules = str(tmp_path / "rules.md")
+    main(["lock", "--scenarios", SC, "--rules", rules])
+    with pytest.raises(SystemExit) as ok:
+        main(["verify", "--rules", rules])
+    assert ok.value.code == 0
+    with open(rules, "a") as f:
+        f.write("- loosened\n")
+    with pytest.raises(SystemExit) as bad:
+        main(["verify", "--rules", rules])
+    assert bad.value.code == 1
+
+
+@pytest.mark.skipif(not have_tools, reason="tool repos not checked out next to this one")
+def test_degraded_rate_fault_slows_a_stream_without_silencing_it():
+    s = validate({"id": "t", "kind": "fault", "tool": "nav2_doctor", "at": 20, "for": 10, "duration": 40,
+                  "fault": {"rates": {"scan": 3}}, "expect": "MIN_RATE"})
+    trace = adapters.run_nav2(s)
+    window = [r for r in trace if 25 <= r["t"] <= 29]
+    codes = {c for r in window for _, c in r["findings"]}
+    assert "SCAN_STALE" not in codes          # 3 Hz is slow but never silent for 2 s
