@@ -34,14 +34,18 @@ def seeded_scenario(s, seed):
     return s2
 
 
-def run_nav2_seeded(s, path=None):
-    _import_from(path or DEFAULT_PATHS["nav2_doctor"])
-    from nav2_doctor.doctor import Doctor
+def run_nav2_seeded(s, path=None, doctor=None):
+    """`doctor` is any object with Doctor's feed methods; nav2_doctor's own is used when it is None."""
+    if doctor is None:
+        _import_from(path or DEFAULT_PATHS["nav2_doctor"])
+        from nav2_doctor.doctor import Doctor
+        doctor = Doctor()
     rng = random.Random(f"{s['id']}:{s['seed']}:stream")
-    d = Doctor()
+    d = doctor
     for n in NAV_SERVERS:
         d.lifecycle[n] = "active"
     silent = set(s.get("fault", {}).get("streams", []))
+    slowed = s.get("fault", {}).get("rates", {})     # stream -> Hz while the fault is active, as in adapters.run_nav2
     at, end = s.get("at"), (s.get("at", 0) + s.get("for", 0))
     dt = 0.05
     steps = int(round(s["duration"] / dt))
@@ -68,6 +72,8 @@ def run_nav2_seeded(s, path=None):
         x += NAV_SPEED * dt
         faulted = at is not None and at <= t < end
         for name, hz in NAV_STREAM_HZ.items():
+            if faulted and name in slowed:
+                hz = slowed[name]
             if i % int(round(1 / (hz * dt))) != 0 or (faulted and name in silent):
                 continue
             if rng.random() < DROP_P:
@@ -84,11 +90,14 @@ def run_nav2_seeded(s, path=None):
     return trace
 
 
-def run_arm_seeded(s, paths=None):
+def run_arm_seeded(s, paths=None, core=None):
+    """`core` provides State, Config, evaluate and feed_joints; armdoc.core is used when it is None."""
     paths = paths or {}
-    _import_from(paths.get("armdoc", DEFAULT_PATHS["armdoc"]))
+    if core is None:
+        _import_from(paths.get("armdoc", DEFAULT_PATHS["armdoc"]))
+        import armdoc.core as core
     _import_from(paths.get("armchaos", DEFAULT_PATHS["armchaos"]))
-    from armdoc.core import Config, State, evaluate, feed_joints
+    Config, State, evaluate, feed_joints = core.Config, core.State, core.evaluate, core.feed_joints
     from armchaos.faults import Sample, make_fault
     from dataclasses import replace
     rng = random.Random(f"{s['id']}:{s['seed']}:stream")
@@ -132,12 +141,12 @@ def run_arm_seeded(s, paths=None):
     return trace
 
 
-def run_seeded(s, paths=None):
+def run_seeded(s, paths=None, doctor=None, core=None):
     paths = paths or {}
     if s["tool"] == "nav2_doctor":
-        return run_nav2_seeded(s, paths.get("nav2_doctor"))
+        return run_nav2_seeded(s, paths.get("nav2_doctor"), doctor)
     if s["tool"] == "armdoc":
-        return run_arm_seeded(s, paths)
+        return run_arm_seeded(s, paths, core)
     raise ValueError(s["tool"])
 
 

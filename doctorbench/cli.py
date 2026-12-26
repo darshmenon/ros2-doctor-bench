@@ -8,7 +8,7 @@ from . import __version__
 from .adapters import DEFAULT_PATHS, run_scenario
 from .scenarios import load
 from .score import markdown, score_scenario, summarize
-from . import blindspot, seeded
+from . import baseline, blindspot, seeded
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -91,6 +91,18 @@ def cmd_blindspot(a):
         blindspot.write(a.json, blindspot.envelope(res, tool_meta(paths)))
 
 
+def cmd_baseline(a):
+    paths = {"nav2_doctor": a.nav2_doctor, "armdoc": a.armdoc, "armchaos": a.armchaos}
+    scenarios = [s for f in a.scenarios for s in load(f)]
+    if len({s["id"] for s in scenarios}) != len(scenarios):
+        raise ValueError("duplicate scenario ids across files")
+    text = baseline.markdown(baseline.compare(scenarios, a.seeds, paths))
+    print(text)
+    if a.md:
+        with open(a.md, "w") as f:
+            f.write(text)
+
+
 def pass_rules_text(scenarios, seeds=20):
     """The pass criteria as text, written before a run: one line per scenario, sorted by id, so the same
     scenario files always give the same bytes (and the same hash)."""
@@ -166,6 +178,14 @@ def main(argv=None):
     b.add_argument("--armchaos", default=DEFAULT_PATHS["armchaos"])
     b.set_defaults(fn=cmd_blindspot)
     default_sc = [os.path.join(HERE, "scenarios.yaml"), os.path.join(HERE, "scenarios_armchaos_extra.yaml")]
+    c = sub.add_parser("baseline", help="doctors against plain /diagnostics threshold alerts (synthetic scenarios)")
+    c.add_argument("--scenarios", nargs="+", default=default_sc)
+    c.add_argument("--seeds", type=int, default=20)
+    c.add_argument("--md", help="write the markdown comparison here")
+    c.add_argument("--nav2-doctor", default=DEFAULT_PATHS["nav2_doctor"])
+    c.add_argument("--armdoc", default=DEFAULT_PATHS["armdoc"])
+    c.add_argument("--armchaos", default=DEFAULT_PATHS["armchaos"])
+    c.set_defaults(fn=cmd_baseline)
     k = sub.add_parser("lock", help="write the pass criteria for every scenario and lock them (needs run_hygiene) before running")
     k.add_argument("--scenarios", nargs="+", default=default_sc)
     k.add_argument("--seeds", type=int, default=20)

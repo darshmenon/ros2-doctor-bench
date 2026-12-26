@@ -254,6 +254,10 @@ Four synthetic scenarios for armdoc's `STALL_THEN_SUCCEEDED` (a goal that ends S
 python3 -m doctorbench run --scenarios scenarios_goal_stall.yaml --out results/goal_stall.json --md results/goal_stall.md --nav2-doctor ../nav2_doctor --armdoc ../armdoc --armchaos ../armchaos
 ```
 
+## Baseline: plain `/diagnostics` threshold alerts
+
+**All scenarios are synthetic** and written by the tools' author. `python3 -m doctorbench baseline --md out/baseline.md` runs the doctors and a baseline on the same seeded streams. The baseline ([doctorbench/baseline.py](doctorbench/baseline.py)) is what stock diagnostics give without a doctor: a rate check per stream (5 s window, 10% tolerance), position, velocity and effort limits per joint, and a 5 s stamp-delay limit, modelled on `diagnostic_updater` defaults (the package itself is not run). Because the codes differ, both sides are scored by one rule: detected means any new WARN or ERROR in the fault window, whether or not it names the cause, and any WARN or ERROR on a healthy run is a false alarm. The hit rule above is not changed. No comparison results are saved yet.
+
 ## Tested on
 
 Only what was actually run (dates are when):
